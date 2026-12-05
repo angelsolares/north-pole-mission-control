@@ -5,6 +5,7 @@ import type { WorkshopEvent, WorkshopFrame, WorkshopSnapshot } from './types'
 export type ConnectionStatus = 'connecting' | 'live' | 'reconnecting' | 'offline'
 
 const LOG_SIZE = 60
+const KEEP_ALIVE_MS = 60_000
 
 /**
  * Subscribes to the workshop hub. The server pushes a full snapshot every half second, so the
@@ -54,8 +55,15 @@ export function useWorkshop() {
     }
     void start()
 
+    // The hosted container sleeps after a stretch with no HTTP requests, and a WebSocket alone
+    // does not count as one. A light ping keeps it awake while someone has the page open.
+    const keepAlive = setInterval(() => {
+      if (document.visibilityState === 'visible') void fetch('/health', { cache: 'no-store' }).catch(() => {})
+    }, KEEP_ALIVE_MS)
+
     return () => {
       cancelled = true
+      clearInterval(keepAlive)
       if (connection.state !== HubConnectionState.Disconnected) void connection.stop()
     }
   }, [])

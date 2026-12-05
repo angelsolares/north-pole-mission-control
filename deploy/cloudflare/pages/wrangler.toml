@@ -1,0 +1,9 @@
+# Cloudflare Pages site: serves the React app and forwards API, real-time and docs calls
+# to the northpole-api Worker through a service binding.
+name = "northpole-hq"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-01"
+
+[[services]]
+binding = "API"
+service = "northpole-api"

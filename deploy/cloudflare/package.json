@@ -1,0 +1,14 @@
+{
+  "name": "north-pole-cloudflare",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "node deploy.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/containers": "0.3.7",
+    "@cloudflare/workers-types": "5.20261203.1",
+    "typescript": "^5.9.0",
+    "wrangler": "4.171.0"
+  }
+}

@@ -1,0 +1,21 @@
+// Worker that fronts the .NET container. Deployed by ../deploy.mjs, which fills in IMAGE_TAG.
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "northpole-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "observability": { "enabled": true },
+  "containers": [
+    {
+      "class_name": "WorkshopContainer",
+      "image": "registry.cloudflare.com/ACCOUNT_ID/northpole-api:IMAGE_TAG",
+      "instance_type": "basic",
+      "max_instances": 1
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "WORKSHOP", "class_name": "WorkshopContainer" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["WorkshopContainer"] }]
+}

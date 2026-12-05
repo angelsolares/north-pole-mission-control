@@ -2,6 +2,8 @@
 
 **A real-time order-fulfillment system in a Santa suit.**
 
+**Live demo: [northpole-hq.pages.dev](https://northpole-hq.pages.dev)** · API docs at [/docs](https://northpole-hq.pages.dev/docs)
+
 Send a letter to Santa and watch it become a work order that moves through a live workshop: six stations,
 each with its own priority queue, workers and circuit breaker. Everyone on the page sees the same floor at
 the same time. Press **Unleash a blizzard** to inject failures and watch the system retry, trip breakers,
@@ -116,6 +118,26 @@ docker run -p 8080:8080 north-pole-mission-control
 ```
 
 The image builds the React app, publishes the API with the app inside it, and runs as a non-root user.
+
+## Hosting
+
+The live demo runs on Cloudflare (see [`deploy/cloudflare`](deploy/cloudflare)):
+
+- **Cloudflare Pages** serves the React app. Pages Functions forward `/api`, `/hubs`, `/docs` and `/health`
+  to the API through a service binding, and pass the visitor's real IP on for per-client rate limiting.
+- **A Worker** runs the ASP.NET Core image as a **Cloudflare Container**: one instance, because the engine
+  keeps live state in memory. The container sleeps after 15 minutes without visitors and wakes on the next request.
+- The image is built with the .NET SDK's built-in container support (`dotnet publish -t:PublishContainer`),
+  so no Dockerfile or Docker daemon is needed to ship it.
+- The demo stores data in SQLite inside the container, so it starts empty after a long sleep or a redeploy.
+  Point `Database__Provider` and `Database__ConnectionString` at PostgreSQL to keep data for good.
+
+```bash
+cd deploy/cloudflare
+npm ci
+npx wrangler login
+npm run deploy
+```
 
 ## Tests
 

@@ -492,3 +492,6 @@ src/NorthPole.Api/wwwroot/
 *.db-shm
 *.db-wal
 node_modules/
+deploy/cloudflare/pages/dist/
+deploy/cloudflare/worker/wrangler.generated.jsonc
+.wrangler/

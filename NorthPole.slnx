@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NorthPole.Api/NorthPole.Api.csproj" />
+    <Project Path="src/NorthPole.Core/NorthPole.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NorthPole.Tests/NorthPole.Tests.csproj" />
+  </Folder>
+</Solution>

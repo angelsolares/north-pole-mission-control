@@ -21,7 +21,7 @@ jobs:
           POSTGRES_DB: northpole_test
         ports: ["5432:5432"]
         options: >-
-          --health-cmd "pg_isready -U northpole"
+          --health-cmd "pg_isready -U northpole -d northpole_test"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
@@ -38,7 +38,7 @@ jobs:
       - name: Check that migrations match the model
         run: |
           dotnet tool restore
-          dotnet ef migrations has-pending-model-changes --project src/NorthPole.Api --no-build -c Release
+          dotnet ef migrations has-pending-model-changes --project src/NorthPole.Api --no-build --configuration Release
 
   frontend:
     name: Web build and lint
